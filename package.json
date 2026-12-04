@@ -1,0 +1,58 @@
+{
+  "name": "dsh-tokenplus-connect",
+  "version": "0.2.0",
+  "description": "TokenPlus 免费模型自动接入 DSH 的 tokenplus 路由，并把每个模型钉到最便宜的上游服务商。",
+  "type": "module",
+  "main": "index.mjs",
+  "icon": "./icon.svg",
+  "license": "GPL-3.0-or-later",
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "tokenplus",
+    "llm-routing",
+    "openrouter",
+    "cost-optimization"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chaojunzhi/dsh-tokenplus-connect.git"
+  },
+  "bugs": {
+    "url": "https://github.com/chaojunzhi/dsh-tokenplus-connect/issues"
+  },
+  "homepage": "https://github.com/chaojunzhi/dsh-tokenplus-connect#readme",
+  "exports": {
+    ".": "./index.mjs",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.mjs",
+    "client.js",
+    "icon.svg",
+    "assets/settings.png",
+    "cordis.patch.yml",
+    "lib/pricing.mjs",
+    "lib/account.mjs",
+    "lib/usage.mjs"
+  ],
+  "scripts": {
+    "test": "node --test lib/pricing.test.mjs lib/usage.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  }
+}

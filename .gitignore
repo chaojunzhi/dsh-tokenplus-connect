@@ -1,0 +1,20 @@
+# 本地运行产物，不进仓库
+out/
+node_modules/
+*.log
+*.bak
+*.bak.*
+
+# 插件运行时写到 ~/.dsh 的文件，误拷进来时挡住
+tokenplus-price.config.json
+tokenplus-price.json
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 绝对路径（本地脚本产物）
+*.local
